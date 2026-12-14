@@ -1,0 +1,30 @@
+### Listar eventos (200)
+GET http://127.0.0.1:8000/api/events
+Accept: application/json
+
+### Crear evento inválido - title corto (422)
+POST http://127.0.0.1:8000/api/events
+Accept: application/json
+Content-Type: application/json
+
+{
+  "title": "x"
+}
+
+### Crear evento válido (201)
+POST http://127.0.0.1:8000/api/events
+Accept: application/json
+Content-Type: application/json
+
+{
+  "title": "Feria de tecnología",
+  "description": "Evento ficticio de práctica",
+  "starts_at": "2026-12-20T09:00:00Z",
+  "venue": "Aula 203",
+  "capacity": 40,
+  "status": "published"
+}
+
+### Obtener evento inexistente (404)
+GET http://127.0.0.1:8000/api/events/99999
+Accept: application/json
